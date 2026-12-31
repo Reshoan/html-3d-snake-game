@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Lagoon snake</title>
-<meta name="claude:search" content="A 3D snake arcade game played on a sunlit tiled pool. Steer a green snake across the water with arrow keys, WASD, swipes or the on-screen pad, eat fruit, and avoid the stone rim and your own tail. Realistic water, leaves and shadows are shown on a beige retro CRT monitor with scanlines. Similar to Nokia Snake or Slither.">
+<meta name="claude:search" content="A 3D snake arcade game played on a sunlit tiled pool. Steer a green snake across the water with arrow keys, WASD, swipes or the on-screen pad, eat fruit, and avoid the stone rim and your own tail. Realistic water, leaves and shadows are shown on a beige retro monitor, with an optional CRT scanline filter. Similar to Nokia Snake or Slither.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 *{box-sizing:border-box;min-width:0}
@@ -366,8 +366,8 @@ body.build();gl.bindBuffer(gl.ARRAY_BUFFER,body.vb);gl.bufferData(gl.ARRAY_BUFFE
 /* ============================== game rules ============================== */
 const DIRS=[[0,-1],[1,0],[0,1],[-1,0]];
 let mode='title',cells,prevTail,dir,queue,grew,food,shown,gold,goldT,score,eaten,tick,acc,time=0,bulges,dying=0,flash=0,drops=[],bits=[],newBest=false;
-let best=0,sound=true,crt=0;
-try{best=+localStorage.getItem('lagoon.best')||0;sound=localStorage.getItem('lagoon.sound')!=='0';crt=(+localStorage.getItem('lagoon.crt')||0)%3}catch{}
+let best=0,sound=true,crt=2;               // crt: 0 high, 1 low, 2 off (default)
+try{best=+localStorage.getItem('lagoon.best')||0;sound=localStorage.getItem('lagoon.sound')!=='0';crt=+(localStorage.getItem('lagoon.crt')??2)%3||0}catch{}
 const save=(k,v)=>{try{localStorage.setItem('lagoon.'+k,v)}catch{}};
 const same=(a,b)=>a&&b&&a[0]===b[0]&&a[1]===b[1],wpt=c=>[c[0]-HALF+.5,c[1]-HALF+.5];
 const freeCell=()=>{const o=[];for(let y=0;y<N;y++)for(let x=0;x<N;x++){const c=[x,y];if(!cells.some(k=>same(k,c))&&!same(c,food)&&!same(c,gold))o.push(c)}return o[Math.random()*o.length|0]||null};
